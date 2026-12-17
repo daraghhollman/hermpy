@@ -1,3 +1,4 @@
+import os
 import tomllib
 from pathlib import Path
 
@@ -50,6 +51,8 @@ html_sidebars = {
     "getting_started": []
 }
 
+readthedocs_build = os.environ.get("READTHEDOCS") == "True"
+
 sphinx_gallery_conf = {
     "examples_dirs": "../src/examples",  # path to your example scripts
     "gallery_dirs": "generated_examples",  # path to where to save gallery generated output
@@ -61,5 +64,6 @@ sphinx_gallery_conf = {
         "../src/examples/visualisations",
         "../src/examples/misc",
     ],
+    "only_warn_on_example_error": readthedocs_build,  # warn instead of fail when using RTD
 }
 html_css_files.append("hide-download-prompt.css")
