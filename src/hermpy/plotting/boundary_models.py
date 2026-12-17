@@ -2,6 +2,7 @@ from typing import Literal, get_args
 
 import matplotlib.pyplot as plt
 import numpy as np
+from numpy.typing import NDArray
 
 from hermpy.utils.constants import Constants
 
@@ -21,7 +22,7 @@ def plot_magnetospheric_boundaries(
     zorder: int = 0,
     color="black",
     lw=1,
-) -> None:
+) -> tuple[NDArray[np.float64], NDArray[np.float64]]:
     """Add average magnetopause and bow shock locations based on
     Winslow et al. (2013).
 
@@ -41,11 +42,6 @@ def plot_magnetospheric_boundaries(
 
     add_legend : bool {`True`, `False`}, optional
         Should pyplot legend labels be added.
-
-
-    Returns
-    -------
-    None
     """
 
     # Define dipole offset for conversion to MSO
@@ -140,4 +136,10 @@ def plot_magnetospheric_boundaries(
         color=color,
         label=bowshock_label,
         zorder=zorder,
+    )
+
+    return np.column_stack(
+        (bowshock_x_coords, bowshock_y_coords, bowshock_z_coords)
+    ), np.column_stack(
+        (magnetopause_x_coords, magnetopause_y_coords, magnetopause_z_coords)
     )
