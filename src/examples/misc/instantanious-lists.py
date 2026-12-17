@@ -62,7 +62,15 @@ crossing_list_path = Path("./hollman_2026_crossing_list.csv")
 
 # If the file doesn't exist, download it
 if not crossing_list_path.exists():
-    response = requests.get(url)
+    try:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()  # Raises on 4xx/5xx responses
+
+    except requests.exceptions.RequestException as error:
+        raise RuntimeError(
+            f"Failed to download the crossing list from {url}"
+        ) from error
+
     with open(crossing_list_path, "wb") as file:
         file.write(response.content)
 
